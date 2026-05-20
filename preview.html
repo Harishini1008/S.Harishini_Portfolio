@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Harishini | AWS Cloud Engineer</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      scroll-behavior:smooth;
+    }
+
+    body{
+      font-family:'Poppins',sans-serif;
+      background:#050816;
+      color:white;
+      overflow-x:hidden;
+    }
+
+    body::-webkit-scrollbar{
+      width:8px;
+    }
+
+    body::-webkit-scrollbar-thumb{
+      background:#00c6ff;
+      border-radius:10px;
+    }
+
+    section{
+      padding:100px 10%;
+      position:relative;
+    }
+
+    .bg-animation{
+      position:fixed;
+      width:100%;
+      height:100%;
+      overflow:hidden;
+      z-index:-1;
+    }
+
+    .circle{
+      position:absolute;
+      border-radius:50%;
+      background:rgba(0,198,255,0.12);
+      animation:float 10s infinite linear;
+    }
+
+    .circle:nth-child(1){
+      width:300px;
+      height:300px;
+      left:-100px;
+      top:20%;
+    }
+
+    .circle:nth-child(2){
+      width:250px;
+      height:250px;
+      right:-80px;
+      top:60%;
+      animation-duration:15s;
+    }
+
+    .circle:nth-child(3){
+      width:180px;
+      height:180px;
+      left:40%;
+      top:-50px;
+      animation-duration:12s;
+    }
+
+    @keyframes float{
+      0%{
+        transform:translateY(0px) rotate(0deg);
+      }
+      50%{
+        transform:translateY(-40px) rotate(180deg);
+      }
+      100%{
+        transform:translateY(0px) rotate(360deg);
+      }
+    }
+
+    nav{
+      position:fixed;
+      top:0;
+      width:100%;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:20px 10%;
+      background:rgba(5,8,22,0.7);
+      backdrop-filter:blur(12px);
+      z-index:1000;
+    }
+
+    nav h2{
+      color:#00c6ff;
+      font-size:28px;
+    }
+
+    nav ul{
+      display:flex;
+      gap:25px;
+      list-style:none;
+    }
+
+    nav ul li a{
+      color:white;
+      text-decoration:none;
+      transition:0.3s;
+    }
+
+    nav ul li a:hover{
+      color:#00c6ff;
+    }
+
+    .hero{
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:50px;
+      flex-wrap:wrap;
+    }
+
+    .hero-text{
+      flex:1;
+      animation:slideLeft 1s ease;
+    }
+
+    .hero-text h1{
+      font-size:65px;
+      line-height:1.1;
+    }
+
+    .hero-text h1 span{
+      color:#00c6ff;
+    }
+
+    .hero-text h3{
+      margin:20px 0;
+      font-size:28px;
+      color:#aaa;
+    }
+
+    .hero-text p{
+      line-height:1.8;
+      max-width:600px;
+      color:#ccc;
+    }
+
+    .btn{
+      display:inline-block;
+      margin-top:30px;
+      padding:14px 32px;
+      background:#00c6ff;
+      color:#fff;
+      border-radius:40px;
+      text-decoration:none;
+      font-weight:600;
+      transition:0.4s;
+      box-shadow:0 0 20px rgba(0,198,255,0.5);
+    }
+
+    .btn:hover{
+      transform:translateY(-5px);
+      box-shadow:0 0 30px rgba(0,198,255,0.9);
+    }
+
+    .hero-image{
+      flex:1;
+      display:flex;
+      justify-content:center;
+      animation:slideRight 1s ease;
+    }
+
+    .hero-image img{
+      width:350px;
+      height:350px;
+      border-radius:50%;
+      object-fit:cover;
+      border:8px solid #00c6ff;
+      box-shadow:0 0 40px rgba(0,198,255,0.6);
+      animation:glow 3s infinite alternate;
+    }
+
+    @keyframes glow{
+      from{
+        box-shadow:0 0 20px #00c6ff;
+      }
+      to{
+        box-shadow:0 0 50px #00c6ff;
+      }
+    }
+
+    @keyframes slideLeft{
+      from{
+        opacity:0;
+        transform:translateX(-100px);
+      }
+      to{
+        opacity:1;
+        transform:translateX(0);
+      }
+    }
+
+    @keyframes slideRight{
+      from{
+        opacity:0;
+        transform:translateX(100px);
+      }
+      to{
+        opacity:1;
+        transform:translateX(0);
+      }
+    }
+
+    .title{
+      text-align:center;
+      font-size:42px;
+      margin-bottom:60px;
+      color:#00c6ff;
+    }
+
+    .about p{
+      max-width:900px;
+      margin:auto;
+      text-align:center;
+      line-height:2;
+      color:#ccc;
+      font-size:18px;
+    }
+
+    .skills-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+      gap:25px;
+    }
+
+    .skill-card{
+      background:rgba(255,255,255,0.05);
+      border:1px solid rgba(255,255,255,0.08);
+      padding:30px;
+      border-radius:20px;
+      transition:0.4s;
+      backdrop-filter:blur(10px);
+      text-align:center;
+    }
+
+    .skill-card:hover{
+      transform:translateY(-10px);
+      background:rgba(0,198,255,0.1);
+      box-shadow:0 0 25px rgba(0,198,255,0.2);
+    }
+
+    .skill-card h3{
+      margin-bottom:15px;
+      color:#00c6ff;
+    }
+
+    .timeline{
+      position:relative;
+      max-width:900px;
+      margin:auto;
+    }
+
+    .timeline::after{
+      content:'';
+      position:absolute;
+      width:4px;
+      background:#00c6ff;
+      top:0;
+      bottom:0;
+      left:50%;
+      margin-left:-2px;
+    }
+
+    .container{
+      padding:20px 40px;
+      position:relative;
+      width:50%;
+    }
+
+    .container.left{
+      left:0;
+    }
+
+    .container.right{
+      left:50%;
+    }
+
+    .content{
+      padding:30px;
+      background:rgba(255,255,255,0.05);
+      border-radius:20px;
+      backdrop-filter:blur(10px);
+      border:1px solid rgba(255,255,255,0.08);
+    }
+
+    .content h3{
+      color:#00c6ff;
+      margin-bottom:10px;
+    }
+
+    .project-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+      gap:30px;
+    }
+
+    .project-card{
+      background:rgba(255,255,255,0.05);
+      border-radius:20px;
+      overflow:hidden;
+      transition:0.5s;
+      border:1px solid rgba(255,255,255,0.08);
+    }
+
+    .project-card:hover{
+      transform:translateY(-10px);
+      box-shadow:0 0 30px rgba(0,198,255,0.25);
+    }
+
+    .project-content{
+      padding:25px;
+    }
+
+    .project-content h3{
+      color:#00c6ff;
+      margin-bottom:15px;
+    }
+
+    .contact{
+      text-align:center;
+    }
+
+    .contact p{
+      margin:15px 0;
+      color:#ccc;
+      font-size:18px;
+    }
+
+    footer{
+      text-align:center;
+      padding:30px;
+      background:#02040d;
+      color:#777;
+    }
+
+    .reveal{
+      opacity:0;
+      transform:translateY(60px);
+      transition:all 1s ease;
+    }
+
+    .reveal.active{
+      opacity:1;
+      transform:translateY(0);
+    }
+
+    @media(max-width:900px){
+
+      .hero{
+        flex-direction:column-reverse;
+        text-align:center;
+        padding-top:120px;
+      }
+
+      .hero-text h1{
+        font-size:45px;
+      }
+
+      .hero-image img{
+        width:260px;
+        height:260px;
+      }
+
+      nav{
+        flex-direction:column;
+        gap:15px;
+      }
+
+      nav ul{
+        flex-wrap:wrap;
+        justify-content:center;
+      }
+
+      .timeline::after{
+        left:20px;
+      }
+
+      .container{
+        width:100%;
+        padding-left:60px;
+        padding-right:20px;
+      }
+
+      .container.right{
+        left:0;
+      }
+    }
+
+  </style>
+</head>
+
+<body>
+
+<div class="bg-animation">
+  <div class="circle"></div>
+  <div class="circle"></div>
+  <div class="circle"></div>
+</div>
+
+<nav>
+  <h2>Harishini</h2>
+
+  <ul>
+    <li><a href="#home">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<section class="hero" id="home">
+
+  <div class="hero-text">
+    <h1>Hello, I'm <span>Harishini</span></h1>
+
+    <h3>AWS Cloud Engineer</h3>
+
+    <p>
+      Aspiring AWS Cloud Engineer with hands-on experience in AWS services,
+      cloud infrastructure, networking, IAM security, and automation scripting.
+      Passionate about building scalable and secure cloud environments.
+    </p>
+
+    <a href="#contact" class="btn">Hire Me</a>
+  </div>
+
+  <div class="hero-image">
+    <img src="https://i.ibb.co/6JQ0K9V/girl.png" alt="profile">
+  </div>
+
+</section>
+
+<section class="about reveal" id="about">
+
+  <h2 class="title">About Me</h2>
+
+  <p>
+    I am Harishini, an enthusiastic AWS Cloud Engineer focused on creating
+    secure, scalable, and efficient cloud infrastructures. I have experience
+    working with AWS services including EC2, S3, IAM, VPC, Lambda, and CloudWatch.
+    I enjoy solving cloud-related challenges, automating deployment processes,
+    and continuously learning modern cloud technologies.
+  </p>
+
+</section>
+
+<section class="skills reveal" id="skills">
+
+  <h2 class="title">Technical Skills</h2>
+
+  <div class="skills-grid">
+
+    <div class="skill-card">
+      <h3>AWS Services</h3>
+      <p>EC2, S3, IAM, VPC, Lambda, CloudWatch</p>
+    </div>
+
+    <div class="skill-card">
+      <h3>Programming</h3>
+      <p>Python, SQL</p>
+    </div>
+
+    <div class="skill-card">
+      <h3>Cloud Concepts</h3>
+      <p>Networking, Security, Automation</p>
+    </div>
+
+    <div class="skill-card">
+      <h3>Tools</h3>
+      <p>MS Excel, MS Office, Reporting Tools</p>
+    </div>
+
+  </div>
+
+</section>
+
+<section class="experience reveal" id="experience">
+
+  <h2 class="title">Experience</h2>
+
+  <div class="timeline">
+
+    <div class="container left">
+      <div class="content">
+        <h3>AWS Cloud App Developer Intern</h3>
+        <p><strong>Scope Tech Software Solutions</strong></p>
+        <p>2026 - Present</p>
+        <br>
+        <p>
+          Configured AWS services including EC2, S3, IAM, and VPC.
+          Implemented IAM security, monitored resources using CloudWatch,
+          and improved deployment efficiency through automation.
+        </p>
+      </div>
+    </div>
+
+    <div class="container right">
+      <div class="content">
+        <h3>Computer Operator</h3>
+        <p><strong>Maditssia Association</strong></p>
+        <p>2024 - 2025</p>
+        <br>
+        <p>
+          Managed company registration processes, prepared statutory documents,
+          and maintained administrative reporting and documentation.
+        </p>
+      </div>
+    </div>
+
+  </div>
+
+</section>
+
+<section class="projects reveal" id="projects">
+
+  <h2 class="title">Projects</h2>
+
+  <div class="project-grid">
+
+    <div class="project-card">
+      <div class="project-content">
+        <h3>AWS Cloud Infrastructure Setup</h3>
+        <p>
+          Designed and configured scalable AWS infrastructure using EC2,
+          S3, IAM, and VPC with secure access management.
+        </p>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-content">
+        <h3>Cloud Monitoring System</h3>
+        <p>
+          Implemented CloudWatch monitoring to track AWS resources
+          and improve system visibility and performance.
+        </p>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-content">
+        <h3>Automation Deployment</h3>
+        <p>
+          Automated cloud deployment workflows to reduce manual
+          configuration efforts and improve efficiency.
+        </p>
+      </div>
+    </div>
+
+  </div>
+
+</section>
+
+<section class="contact reveal" id="contact">
+
+  <h2 class="title">Contact Me</h2>
+
+  <p>📧 harshusahana@gmail.com</p>
+  <p>📱 +91 9047956347</p>
+  <p>📍 Tamil Nadu, India</p>
+
+  <a href="mailto:harshusahana@gmail.com" class="btn">
+    Send Email
+  </a>
+
+</section>
+
+<footer>
+  © 2026 Harishini | AWS Cloud Engineer Portfolio
+</footer>
+
+<script>
+
+  // Reveal Animation
+
+  function reveal(){
+    var reveals=document.querySelectorAll(".reveal");
+
+    for(var i=0;i<reveals.length;i++){
+
+      var windowheight=window.innerHeight;
+      var revealtop=reveals[i].getBoundingClientRect().top;
+      var revealpoint=150;
+
+      if(revealtop < windowheight - revealpoint){
+        reveals[i].classList.add("active");
+      }
+    }
+  }
+
+  window.addEventListener("scroll",reveal);
+
+  reveal();
+
+</script>
+
+</body>
+</html>
